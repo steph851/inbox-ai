@@ -1,0 +1,52 @@
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+// Defines the user profile and their current tier
+export interface User {
+  email: string;
+  tier: 'free' | 'pro';
+}
+
+interface AuthContextType {
+  user: User | null;
+  login: (email: string, pass: string) => void;
+  logout: () => void;
+  upgradeToPro: () => void;
+  isAuthenticated: boolean;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [user, setUser] = useState<User | null>(null);
+
+  // Mock login: Accept any email/pass, always defaults to free tier
+  const login = (email: string, pass: string) => {
+    // In a real app we'd validate the password
+    console.log(`Mock login with password: ${pass}`);
+    setUser({ email, tier: 'free' });
+  };
+
+  const logout = () => {
+    setUser(null);
+  };
+
+  const upgradeToPro = () => {
+     if(user) {
+        setUser({ ...user, tier: 'pro' });
+     }
+  }
+
+  return (
+    <AuthContext.Provider value={{ user, login, logout, upgradeToPro, isAuthenticated: !!user }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};

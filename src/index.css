@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --neon-blue: #00d1ff;
+    --neon-purple: #bd00ff;
+    --navy-bg: #0a0e17;
+    --charcoal-bg: #121620;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.05);
+  }
+
+  body {
+    @apply bg-navy text-white font-sans antialiased overflow-x-hidden;
+    background-color: var(--navy-bg);
+  }
+
+  ::selection {
+    background: rgba(189, 0, 255, 0.3);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/5 backdrop-blur-md border border-white/5;
+    background-color: var(--glass-bg);
+    border-color: var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .bg-navy { background-color: var(--navy-bg); }
+  .bg-charcoal { background-color: var(--charcoal-bg); }
+  
+  .text-neon-blue { color: var(--neon-blue); }
+  .text-neon-purple { color: var(--neon-purple); }
+  
+  .bg-neon-blue { background-color: var(--neon-blue); }
+  .bg-neon-purple { background-color: var(--neon-purple); }
+  
+  /* Helper for gradients in tailwind v3/v4 */
+  .from-neon-blue { --tw-gradient-from: var(--neon-blue) var(--tw-gradient-from-position); --tw-gradient-to: rgb(0 209 255 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .to-neon-purple { --tw-gradient-to: var(--neon-purple) var(--tw-gradient-to-position); }
+  
+  .border-neon-purple { border-color: var(--neon-purple); }
+  .border-neon-blue { border-color: var(--neon-blue); }
+}
+
+/* Fallback container for App.tsx */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
